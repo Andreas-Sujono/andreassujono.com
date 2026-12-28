@@ -72,12 +72,51 @@ a {
   position: fixed;
   inset: 0;
   height: 100lvh;
-  opacity: 0;
-  transition: opacity 500ms;
 }
 
-.backdrop[data-ready="true"] {
-  opacity: 1;
+.loading {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: var(--ink);
+  color: var(--bright);
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.loading p {
+  min-height: 1.5em;
+}
+
+.loading[data-loading="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 400ms,
+    visibility 0s 400ms;
+}
+
+.loading-blocks {
+  display: flex;
+  gap: 6px;
+}
+
+.loading-blocks span {
+  width: 16px;
+  height: 16px;
+  background: #ef6a4f;
+  animation: block 900ms steps(2, jump-none) infinite alternate;
+}
+
+@keyframes block {
+  from {
+    opacity: 0.2;
+  }
 }
 
 .backdrop canvas {

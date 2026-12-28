@@ -4,6 +4,7 @@ import { STOPS, type StopId } from './journey/journey';
 import { useJourney, useReducedMotion } from './journey/useJourney';
 import { ArcadePanel, ArcadeScreen } from './ui/ArcadePanel';
 import { Backdrop, supportsWebGL } from './ui/Backdrop';
+import { LoadingScreen } from './ui/LoadingScreen';
 import { QuickView } from './ui/QuickView';
 import { BearonPanel, ExperiencePanel } from './ui/ShopPanels';
 
@@ -12,6 +13,8 @@ export function App() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const reducedMotion = useReducedMotion();
   const [hasScene, setHasScene] = useState(supportsWebGL);
+  const [sceneReady, setSceneReady] = useState(false);
+  const loading = hasScene && !sceneReady;
   const { active, goTo, jumping } = useJourney(mainRef, reducedMotion || !hasScene);
   const openQuickView = () => dialogRef.current?.showModal();
 
@@ -51,10 +54,13 @@ export function App() {
 
   return (
     <>
-      {hasScene && <Backdrop onError={() => setHasScene(false)} />}
+      <LoadingScreen loading={loading} />
+      {hasScene && (
+        <Backdrop onReady={() => setSceneReady(true)} onError={() => setHasScene(false)} />
+      )}
       {hasScene && STOPS[active]?.id === 'arcade' && <ArcadeScreen />}
 
-      <header className="topbar">
+      <header className="topbar" inert={loading}>
         <nav aria-label="Street stops">
           <ol className="line">
             {STOPS.map((stop, i) => (
@@ -77,7 +83,7 @@ export function App() {
         </button>
       </header>
 
-      <main ref={mainRef}>
+      <main ref={mainRef} inert={loading}>
         {STOPS.map((stop, i) => (
           <section
             key={stop.id}

@@ -1,12 +1,15 @@
-import { Component, lazy, type ReactNode, Suspense, useState } from 'react';
+import { Component, lazy, type ReactNode, Suspense } from 'react';
 
 const FONT_TIMEOUT_MS = 3000;
 const SIGN_GLYPHS = 'らーめんゲームセンターくま喫茶あんどれあすAZaz09';
 
-// Signs are drawn on canvas, so the sign font has to be ready before the scene mounts.
+// Signs are drawn on canvas, so fonts have to be ready before the scene mounts.
 const fontReady = () =>
   Promise.race([
-    document.fonts.load('16px "Dela Gothic One"', SIGN_GLYPHS).catch(() => undefined),
+    Promise.allSettled([
+      document.fonts.load('16px "Dela Gothic One"', SIGN_GLYPHS),
+      document.fonts.load('700 16px "M PLUS Rounded 1c"'),
+    ]),
     new Promise((resolve) => window.setTimeout(resolve, FONT_TIMEOUT_MS)),
   ]);
 
@@ -37,13 +40,14 @@ class SceneBoundary extends Component<{ onError: () => void; children: ReactNode
   }
 }
 
-export function Backdrop({ onError }: { onError: () => void }) {
-  const [ready, setReady] = useState(false);
+type BackdropProps = { onReady: () => void; onError: () => void };
+
+export function Backdrop({ onReady, onError }: BackdropProps) {
   return (
-    <div className="backdrop" data-ready={ready} aria-hidden="true">
+    <div className="backdrop" aria-hidden="true">
       <SceneBoundary onError={onError}>
         <Suspense fallback={null}>
-          <Scene onReady={() => setReady(true)} />
+          <Scene onReady={onReady} />
         </Suspense>
       </SceneBoundary>
     </div>

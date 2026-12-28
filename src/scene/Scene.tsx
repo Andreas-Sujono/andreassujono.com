@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { MathUtils } from 'three';
 import { ARCADE, CAFE, journey, RAMEN } from '../journey/journey';
 import { ArcadeInterior } from './Arcade';
@@ -22,7 +22,6 @@ export default function Scene({ onReady }: { onReady: () => void }) {
       dpr={1 / pixelSize}
       gl={{ antialias: false }}
       camera={{ fov: FOV, near: 0.1, far: 140, position: [0, 3, 10] }}
-      onCreated={onReady}
     >
       <ScrollDriver />
       <Atmosphere />
@@ -70,8 +69,21 @@ export default function Scene({ onReady }: { onReady: () => void }) {
       </Store>
       <Player />
       <Life />
+      <ReadySignal onReady={onReady} />
     </Canvas>
   );
+}
+
+// By the third frame the scene has been drawn and the title tilt is in place.
+const READY_FRAME = 3;
+
+function ReadySignal({ onReady }: { onReady: () => void }) {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === READY_FRAME) onReady();
+  });
+  return null;
 }
 
 function ScrollDriver() {
