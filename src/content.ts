@@ -8,6 +8,8 @@ export const PROFILE = {
 // `role`, `period` and `work` are optional. Fill them in and they show up in the panel.
 export type Company = {
   name: string;
+  // A transparent image in public/logos.
+  logo: string;
   about?: string;
   role?: string;
   period?: string;
@@ -18,14 +20,14 @@ export const EXPERIENCE: { title: string; summary: string; companies: Company[] 
   title: 'Experience',
   summary: '6+ years across robotics, ed-tech, gaming, cybersecurity and blockchain.',
   companies: [
-    { name: 'Native Finance', role: 'Full Stack Engineer' },
-    { name: 'Shopee', about: 'E-commerce platform across Southeast Asia.' },
-    { name: 'Movel AI', about: 'Self-driving software for robots, from Singapore.' },
-    { name: 'Altonomy', about: 'Digital asset trading firm.' },
-    { name: 'Anacle', about: 'Enterprise software company from Singapore.' },
-    { name: 'NTUitive', about: 'The innovation company of Nanyang Technological University.' },
-    { name: 'DigLog' },
-    { name: 'Kinobi', about: 'Career and internship platform for universities.' },
+    { name: 'Native Finance', logo: '/logos/native.png', role: 'Full Stack Engineer' },
+    { name: 'Shopee', logo: '/logos/shopee.png', about: 'E-commerce platform across Southeast Asia.' },
+    { name: 'Movel AI', logo: '/logos/movel-ai.png', about: 'Self-driving software for robots, from Singapore.' },
+    { name: 'Altonomy', logo: '/logos/altonomy.png', about: 'Digital asset trading firm.' },
+    { name: 'Anacle', logo: '/logos/anacle.png', about: 'Enterprise software company from Singapore.' },
+    { name: 'NTUitive', logo: '/logos/ntuitive.png', about: 'The innovation company of Nanyang Technological University.' },
+    { name: 'DigLog', logo: '/logos/diglog.png' },
+    { name: 'Kinobi', logo: '/logos/kinobi.png', about: 'Career and internship platform for universities.' },
   ],
 };
 

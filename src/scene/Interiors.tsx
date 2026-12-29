@@ -15,7 +15,7 @@ export function RamenInterior() {
   const { company: selected } = useSelection();
   return (
     <>
-      {EXPERIENCE.companies.map(({ name }, i) => (
+      {EXPERIENCE.companies.map(({ name, logo }, i) => (
         <Clickable
           key={name}
           at={[i % 2 ? 0.8 : -0.8, 3.1 - Math.floor(i / 2) * 0.42, -5.88]}
@@ -24,14 +24,15 @@ export function RamenInterior() {
         >
           <Sign
             lines={[name]}
+            logo={logo}
             width={120}
-            height={26}
+            height={30}
             size={15}
-            background={selected === i ? '#c23a28' : '#e8c890'}
-            color={selected === i ? '#fff8ea' : '#241f2e'}
-            border="#8a5a34"
+            background={selected === i ? '#ffd36e' : '#fff8ea'}
+            color="#241f2e"
+            border={selected === i ? '#c23a28' : '#8a5a34'}
             at={[0, 0, 0]}
-            scale={[1.5, 0.34]}
+            scale={[1.5, 0.375]}
           />
         </Clickable>
       ))}

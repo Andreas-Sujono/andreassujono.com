@@ -2,12 +2,14 @@ import { useEffect, useRef } from 'react';
 
 type ChoicesProps = {
   items: string[];
+  // Shown in place of the text, one per item.
+  logos?: string[];
   selected: number | null;
   onSelect: (index: number | null) => void;
 };
 
 // A grid on large screens and a sideways strip on phones, see styles.css.
-export function Choices({ items, selected, onSelect }: ChoicesProps) {
+export function Choices({ items, logos, selected, onSelect }: ChoicesProps) {
   const list = useRef<HTMLUListElement>(null);
 
   // Picking an object in the 3D scene brings its button into view on the strip.
@@ -19,7 +21,7 @@ export function Choices({ items, selected, onSelect }: ChoicesProps) {
   }, [selected]);
 
   return (
-    <ul ref={list} className="choices">
+    <ul ref={list} className={logos ? 'choices logos' : 'choices'}>
       {items.map((item, i) => (
         <li key={item}>
           <button
@@ -27,7 +29,7 @@ export function Choices({ items, selected, onSelect }: ChoicesProps) {
             aria-pressed={selected === i}
             onClick={() => onSelect(selected === i ? null : i)}
           >
-            {item}
+            {logos ? <img src={logos[i]} alt={item} /> : item}
           </button>
         </li>
       ))}

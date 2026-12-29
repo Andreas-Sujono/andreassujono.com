@@ -18,3 +18,5 @@ A pixel Japanese street in 3D. Scrolling walks the character past three stores t
 - `src/ui/demos` holds the components that run on the arcade machines.
 
 To add job details, fill in `role`, `period` and `work` for each company in `src/content.ts`.
+
+Company logos are transparent images in `public/logos`. The Native logo's white text is recoloured dark so it shows on the light boards.

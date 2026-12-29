@@ -17,6 +17,7 @@ export function ExperiencePanel() {
       )}
       <Choices
         items={EXPERIENCE.companies.map(({ name }) => name)}
+        logos={EXPERIENCE.companies.map(({ logo }) => logo)}
         selected={selected}
         onSelect={(index) => select({ company: index })}
       />
@@ -25,12 +26,14 @@ export function ExperiencePanel() {
 }
 
 function CompanyDetails({ company }: { company: Company }) {
-  const { name, role, period, about, work } = company;
+  const { name, logo, role, period, about, work } = company;
   const heading = [role, period].filter(Boolean).join(', ');
   const hasDetails = heading || about || work;
   return (
     <div aria-live="polite">
-      <h2>{name}</h2>
+      <h2>
+        <img className="company-logo" src={logo} alt={name} />
+      </h2>
       {heading && <p className="role">{heading}</p>}
       {about && <p>{about}</p>}
       {work && <p>{work}</p>}

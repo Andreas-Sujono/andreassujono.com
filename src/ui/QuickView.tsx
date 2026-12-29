@@ -17,8 +17,11 @@ export function QuickView({ dialogRef }: { dialogRef: RefObject<HTMLDialogElemen
       <h3>{EXPERIENCE.title}</h3>
       <p>{EXPERIENCE.summary}</p>
       <ul className="companies">
-        {EXPERIENCE.companies.map(({ name, role }) => (
-          <li key={name}>{role ? `${name} - ${role}` : name}</li>
+        {EXPERIENCE.companies.map(({ name, logo, role }) => (
+          <li key={name}>
+            <img src={logo} alt={name} />
+            {role}
+          </li>
         ))}
       </ul>
 

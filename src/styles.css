@@ -234,6 +234,28 @@ main {
   gap: 8px;
 }
 
+.choices.logos button {
+  min-height: 52px;
+}
+
+.logos img {
+  display: block;
+  width: 100%;
+  height: 34px;
+  object-fit: contain;
+}
+
+.choices.logos button[aria-pressed="true"] {
+  background: #ffe2a6;
+  box-shadow: inset 0 0 0 3px var(--vermilion);
+}
+
+.panel .company-logo {
+  display: block;
+  max-width: min(100%, 240px);
+  max-height: 64px;
+}
+
 .choices + .button {
   margin-top: 16px;
 }
@@ -567,8 +589,14 @@ main {
 .companies {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 4px 16px;
+  gap: 16px;
   margin-top: 8px;
+}
+
+.companies img {
+  display: block;
+  max-width: 140px;
+  max-height: 40px;
 }
 
 .contacts {
@@ -643,6 +671,15 @@ main {
     padding: 4px 12px;
     font-size: 16px;
     white-space: nowrap;
+  }
+
+  .choices.logos button {
+    min-height: 44px;
+  }
+
+  .logos img {
+    width: auto;
+    height: 28px;
   }
 }
 
@@ -724,6 +761,10 @@ main {
 
   .panel h2 {
     font-size: 24px;
+  }
+
+  .panel .company-logo {
+    max-height: 40px;
   }
 
   .panel p {

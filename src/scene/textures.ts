@@ -23,6 +23,8 @@ export function paintTexture(width: number, height: number, paint: Paint) {
 
 export type SignOptions = {
   lines: string[];
+  // Replaces the text once the image has loaded.
+  logo?: string;
   width: number;
   height: number;
   background: string;
@@ -42,15 +44,49 @@ function textTexture(width: number, height: number, paint: Paint) {
   return texture;
 }
 
+const images = new Map<string, HTMLImageElement>();
+
+function cachedImage(url: string) {
+  let image = images.get(url);
+  if (!image) {
+    image = new Image();
+    image.src = url;
+    images.set(url, image);
+  }
+  return image;
+}
+
 export function signTexture(options: SignOptions) {
-  const { lines, background, color, border, size = 16 } = options;
-  return textTexture(options.width, options.height, (ctx, w, h) => {
-    ctx.fillStyle = background;
-    ctx.fillRect(0, 0, w, h);
-    if (border) {
+  const { lines, logo, background, color, border, size = 16 } = options;
+  const texture: CanvasTexture = textTexture(options.width, options.height, (ctx, w, h) => {
+    const paintBoard = () => {
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, w, h);
+      if (!border) return;
       ctx.strokeStyle = border;
       ctx.lineWidth = 2;
       ctx.strokeRect(1, 1, w - 2, h - 2);
+    };
+    paintBoard();
+    if (logo) {
+      const image = cachedImage(logo);
+      const paintLogo = () => {
+        const { naturalWidth, naturalHeight } = image;
+        const scale = Math.min((w - 16) / naturalWidth, (h - 8) / naturalHeight);
+        const width = naturalWidth * scale;
+        const height = naturalHeight * scale;
+        ctx.drawImage(image, (w - width) / 2, (h - height) / 2, width, height);
+      };
+      if (image.naturalWidth > 0) {
+        paintLogo();
+        return;
+      }
+      const onLoad = () => {
+        paintBoard();
+        paintLogo();
+        texture.needsUpdate = true;
+      };
+      image.addEventListener('load', onLoad, { once: true });
     }
     ctx.fillStyle = color;
     ctx.font = `${size}px ${SIGN_FONT}`;
@@ -61,6 +97,7 @@ export function signTexture(options: SignOptions) {
       ctx.fillText(line, Math.round(w / 2), Math.round(y), w - 6);
     });
   });
+  return texture;
 }
 
 export function spriteTexture(rows: string[], palette: Record<string, string>) {
